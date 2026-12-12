@@ -367,6 +367,18 @@ dialog button{min-width:44px;min-height:44px}
  .comic-hero .hero-copy>p:not(.tag){padding:.68rem .72rem}
  .comic-hero .screening-still figcaption{gap:.42rem;padding:.57rem .53rem}
 }
+/* Quasi-opaque paper strip: logo remains the top clickable layer. */
+.comic-hero .hero-brand::before{
+ content:"";position:absolute;z-index:0;pointer-events:none;top:50%;
+ right:calc((100% - 100vw)/2);width:100vw;height:clamp(43px,6.6vw,92px);
+ transform:translateY(-46%);
+ background:linear-gradient(to left,rgba(255,255,255,.96) 0%,rgba(255,255,255,.91) 68%,rgba(255,255,255,.83) 100%);
+ clip-path:polygon(0 26%,5% 18%,32% 15%,70% 8%,100% 1%,100% 97%,72% 91%,35% 83%,0 75%);
+}
+.comic-hero a.hero-instagram{z-index:1}
+@media(max-width:600px){
+ .comic-hero .hero-brand::before{height:clamp(45px,12vw,66px);clip-path:polygon(0 21%,34% 15%,100% 0,100% 100%,38% 87%,0 78%)}
+}
 </style></head><body>
 <header class="site-header"><div class="wrap"><div class="site-identity">Background Manga<small>Studio di diorami</small></div><nav class="site-nav-desktop" aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav><details class="site-nav-mobile"><summary>Menu</summary><nav aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav></details></div></header>
 <main id="inizio"><section class="hero comic-hero"><picture class="hero-engraving" aria-hidden="true">
