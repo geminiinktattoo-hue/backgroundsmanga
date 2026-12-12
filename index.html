@@ -520,6 +520,19 @@ main button[data-photo] > .photo-mat::after{
  font:600 clamp(.88rem,1.35vw,1.06rem)/1.16 var(--portfolio-title);
  text-align:left;letter-spacing:.015em;background:#21152d;color:#fff4ea;
 }
+
+/* A brief sway as the frame enters view. The photo and layout never move. */
+@media(prefers-reduced-motion:no-preference){
+ main button.frame-in-view[data-photo] > .photo-mat::after{
+  animation:frame-sway 3.4s ease-in-out 1;
+  transform-origin:50% 50%;
+ }
+}
+@keyframes frame-sway{
+ 0%,100%{transform:rotate(0) translateY(0)}
+ 25%{transform:rotate(-.85deg) translateY(-2px)}
+ 70%{transform:rotate(.7deg) translateY(1px)}
+}
 </style></head><body>
 <header class="site-header"><div class="wrap"><div class="site-identity">Background Manga<small>Studio di diorami</small></div><nav class="site-nav-desktop" aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav><details class="site-nav-mobile"><summary>Menu</summary><nav aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav></details></div></header>
 <main id="inizio"><section class="hero comic-hero"><picture class="hero-engraving" aria-hidden="true">
@@ -560,6 +573,16 @@ if('IntersectionObserver' in window){
  }),{rootMargin:'160px'});
  photoTiles.forEach(tile=>matteObserver.observe(tile));
 }else{photoTiles.forEach(setMat);}
+
+if('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches){
+ const frameObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting&&entry.intersectionRatio>=.3){
+   entry.target.classList.add('frame-in-view');
+   frameObserver.unobserve(entry.target);
+  }
+ }),{threshold:.3});
+ photoTiles.forEach(tile=>frameObserver.observe(tile));
+}
 
 const dialog=document.querySelector('dialog'),pic=dialog.querySelector('img'),label=dialog.querySelector('#foto-titolo'),
   title=dialog.querySelector('#opera-titolo'),counter=dialog.querySelector('#foto-contatore'),
