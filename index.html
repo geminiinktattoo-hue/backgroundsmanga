@@ -533,13 +533,39 @@ main button[data-photo] > .photo-mat::after{
  25%{transform:rotate(-.85deg) translateY(-2px)}
  70%{transform:rotate(.7deg) translateY(1px)}
 }
+
+/* Opening spread: editorial lettering and the real build in the first screen. */
+.comic-hero:has(.hero-brand){padding-top:clamp(.65rem,1.7vw,1.4rem)}
+.comic-hero .hero-brand{margin-bottom:clamp(.35rem,1.3vw,.9rem)}
+.comic-hero .hero-brand .logo{width:clamp(72px,9vw,124px)}
+.comic-hero .hero-brand::before{height:clamp(29px,4.2vw,56px)}
+.comic-hero .hero-inner .hero-heading{isolation:isolate;position:relative}
+.comic-hero .hero-heading::before{content:"";position:absolute;inset:-1rem -1.35rem;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 42% 52%,#1d1036f7 0%,#241343dc 44%,#24134300 77%)}
+.comic-hero .hero-heading>.tag{width:fit-content;margin:0 0 .35rem;padding:.24rem .5rem;background:#1f142d;color:#ffe0a6;border-left:2px solid #ffc475;font-size:clamp(.63rem,1.2vw,.79rem);letter-spacing:.13em;line-height:1.3}
+.comic-hero .hero-copy .hero-heading h1{margin:.16rem 0 .52rem;font:800 clamp(3.4rem,7.3vw,7.1rem)/.86 var(--portfolio-title);letter-spacing:-.02em;text-transform:uppercase;-webkit-text-stroke:0;text-shadow:0 2px 6px #160920,0 0 16px #21112e}
+.comic-hero .hero-copy .hero-heading h1 em{-webkit-text-stroke:0;font:inherit;color:#ffd385}
+.comic-hero .hero-copy>p.hero-lead{max-width:38ch;margin:.5rem 0 .85rem;padding:.24rem .48rem;border:0;background:#1b1129f2;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.4}
+.comic-hero .hero-copy>.buttons{margin-top:.65rem}
+@media(max-width:850px){
+ .comic-hero .hero-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
+ .comic-hero .hero-copy{display:contents}
+ .comic-hero .hero-heading{grid-row:1}
+ .comic-hero .screening{grid-row:2}
+ .comic-hero .hero-copy>p.hero-lead{grid-row:3;margin:0}
+ .comic-hero .hero-copy>.buttons{grid-row:4;margin:0}
+ .comic-hero .hero-copy .hero-heading h1{font-size:clamp(2.35rem,10vw,4.5rem);line-height:.98;margin:.04rem 0 .03rem}
+ .comic-hero .hero-heading h1 br{display:none}
+ .comic-hero .hero-instagram .ig-medal{width:1.8rem;height:1.8rem}
+ .comic-hero .hero-instagram .ig-medal svg{width:.9rem;height:.9rem}
+ .comic-hero .hero-copy>.buttons .btn{min-height:44px}
+}
 </style></head><body>
 <header class="site-header"><div class="wrap"><div class="site-identity">Background Manga<small>Studio di diorami</small></div><nav class="site-nav-desktop" aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav><details class="site-nav-mobile"><summary>Menu</summary><nav aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav></details></div></header>
 <main id="inizio"><section class="hero comic-hero"><picture class="hero-engraving" aria-hidden="true">
 <img src="./hero-manga-viola.webp" width="1086" height="1448" alt="" fetchpriority="high">
 </picture>
 <div class="wrap hero-brand"><a class="logo hero-instagram" href="https://www.instagram.com/backgroundsmanga/" target="_blank" rel="noopener noreferrer" aria-label="Background Manga su Instagram"><img src="./background-manga-logo.webp" width="640" height="640" alt="Background Manga" fetchpriority="high"><span class="ig-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span></a></div>
-<div class="wrap hero-inner"><div class="hero-copy"><p class="tag">Background Manga · Laboratorio di diorami</p><h1>Costruiamo<br><em>la scena.</em></h1><p>Prima della miniatura viene la ricerca. Studiamo come cade la luce in un fotogramma, come una tavola manga guida lo sguardo e come il terreno racconta il passaggio di un’auto. In laboratorio mettiamo alla prova quelle idee: costruiamo lo spazio, lavoriamo le superfici e proviamo le inquadrature finché il mondo tiene anche da vicino.</p><div class="buttons"><a class="btn" href="#indice">Esplora le opere <span aria-hidden="true">↗</span></a><a class="btn outline" href="#progetto">Proponi un progetto</a></div></div><div class="screening" data-shot="rally"><figure class="screening-still"><button type="button" class="projection-window" data-photo="./delta.webp" data-caption="Delta Martini · Prima della curva" aria-label="Ingrandisci la foto in apertura"><span class="photo-mat"><img id="projection-photo" src="./delta.webp" width="1500" height="1125" alt="Delta Martini n. 4 sullo sterrato accanto a un muro in pietra"></span></button><figcaption aria-live="polite"><span id="projection-counter">01 / 03</span><a id="projection-caption" href="#opere"><span data-preview-title>Delta Martini · Prima della curva</span><span class="preview-link-action">Apri il progetto <span aria-hidden="true">›</span></span></a></figcaption></figure><div class="preview-controls-label" id="titolo-anteprime">Cambia anteprima</div><div class="projection-controls" role="group" aria-labelledby="titolo-anteprime">
+<div class="wrap hero-inner"><div class="hero-copy"><div class="hero-heading"><p class="tag">Diorami costruiti a mano</p><h1>Mondi in<br> <em>miniatura.</em></h1></div><p class="hero-lead">Un tornante, un fotogramma, una tavola manga. Li ricostruiamo a mano, in scala.</p><div class="buttons"><a class="btn" href="#indice">Esplora le opere <span aria-hidden="true">↗</span></a><a class="btn outline" href="#progetto">Proponi un progetto</a></div></div><div class="screening" data-shot="rally"><figure class="screening-still"><button type="button" class="projection-window" data-photo="./delta.webp" data-caption="Delta Martini · Prima della curva" aria-label="Ingrandisci la foto in apertura"><span class="photo-mat"><img id="projection-photo" src="./delta.webp" width="1500" height="1125" alt="Delta Martini n. 4 sullo sterrato accanto a un muro in pietra"></span></button><figcaption aria-live="polite"><span id="projection-counter">01 / 03</span><a id="projection-caption" href="#opere"><span data-preview-title>Delta Martini · Prima della curva</span><span class="preview-link-action">Apri il progetto <span aria-hidden="true">›</span></span></a></figcaption></figure><div class="preview-controls-label" id="titolo-anteprime">Cambia anteprima</div><div class="projection-controls" role="group" aria-labelledby="titolo-anteprime">
 <button type="button" aria-pressed="true" data-project="rally" data-image="./delta.webp" data-target="#opere" data-title="Delta Martini · Prima della curva" data-alt="Delta Martini n. 4 sullo sterrato accanto a un muro in pietra">Rally</button>
 <button type="button" aria-pressed="false" data-project="cinema" data-image="./xwing-6656.webp" data-target="#x-wing" data-title="X-wing · Radente alla roccia" data-alt="X-wing inclinato sopra la parete rocciosa ramata">Cinema</button>
 <button type="button" aria-pressed="false" data-project="manga" data-image="./evangelion-1821.webp" data-target="#evangelion" data-title="Evangelion · La città ai suoi piedi" data-alt="Unità 01 tra gli edifici di una città in miniatura illuminata di viola">Manga</button></div></div></div></section>
