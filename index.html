@@ -27,6 +27,58 @@ dialog [data-rally-photo],dialog.rally-photo img{filter:brightness(1.028) contra
 .xwing-entry .rally-main-shot img,.xwing-entry .rally-shots img{object-fit:contain;aspect-ratio:auto}.xwing-entry .rally-shots{flex-wrap:wrap}#x-wing-in-lavorazione{scroll-margin-top:6rem}
 .phases-work{display:block}.creation-phases{list-style:none;padding:0;margin:1.75rem 0 0}.creation-phases li{margin:0 0 1.75rem;padding-top:1rem;border-top:1px solid currentColor}.creation-phases h4{font-size:1.25rem;margin:.25rem 0}.creation-phases .wip-grid{margin-top:.75rem}.creation-phases p{max-width:65ch}
 #evangelion,#opere-da-parete,#grayskull-in-lavorazione{scroll-margin-top:6rem}.portfolio-group{scroll-margin-top:6rem;margin-top:3rem}.portfolio-group+.portfolio-group{margin-top:5rem}.portfolio-group-head{border-bottom:1px solid var(--hair);padding-bottom:.65rem;margin-bottom:1.75rem}.portfolio-group-head h3{margin:0}.portfolio-jumps{display:flex;gap:.6rem 1rem;flex-wrap:wrap;margin-top:1rem}.portfolio-jumps a,.band a{color:inherit;text-underline-offset:.2em}.portfolio-jumps a:focus-visible,.band a:focus-visible{outline:2px solid currentColor;outline-offset:3px}.band .wrap{flex-wrap:wrap}
+</style><style id="direzione-luce">
+/* Direzione visiva: una mostra in luce radente. */
+:root{color-scheme:dark;--ink:#f4ede3;--paper:#121318;--cream:#1b191d;--rust:#e7ad7d;--dark:#101116;--hair:#ffffff26;--muted-text:#c8bec0;--accent:var(--rust)}
+body{background:var(--paper);color:var(--ink)}
+header{background:#121216;border-color:var(--hair)}
+header .logo{color:#fff7eb}.logo i{color:#e8a77a}
+header nav a{color:#e3dad4;line-height:1.55}
+.hero{padding-block:clamp(2rem,6vw,6.6rem);background:radial-gradient(ellipse at 86% 22%,#493024 0%,transparent 55%),radial-gradient(ellipse at 21% 100%,#251c27,transparent 58%),#121318;border-bottom:1px solid var(--hair)}
+.hero-inner{gap:clamp(1.7rem,5vw,5.25rem);grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.hero-copy{position:relative;z-index:1}.hero h1{font-size:clamp(3.35rem,6.5vw,7.15rem);line-height:.98;color:#fff4e8}
+.hero h1 em{color:#f3b58a}.hero p:not(.tag){color:#e0d1cb}
+.hero figure{min-width:0;padding:1px;border:1px solid #e8ad7766;background:#221c1e;box-shadow:0 27px 80px #0009}
+.hero figure::before{content:"";position:absolute;inset:-10px -10px 24px 24px;border:1px solid #e8ad7738;pointer-events:none}
+.hero figure img,.work-grid>img,.workshop img,.gallery img,.gallery button:last-child img{height:auto;aspect-ratio:auto;object-fit:contain}
+.hero figcaption{position:static;background:#211b1d;color:#e8d0bb;text-align:right;font-size:.78rem;letter-spacing:.045em}
+.btn{color:#211510;background:#e6ab83;border-color:#e6ab83;border-radius:4px}.btn.outline{color:#f8eadd;background:#21191e42;border-color:#f0bb9d80}
+.btn:hover{filter:brightness(1.10)}
+.band{background:#1b181c;padding:1rem 0}.band .wrap{gap:.65rem 1.65rem;justify-content:flex-start}.band a{color:#f1d7c3;text-decoration:none}.band a:hover{text-decoration:underline}
+.section{padding-block:clamp(3rem,7vw,7rem)}.section h2{color:#fff4e8}
+#opere,#rally{--accent:#f0b77e}#opere{background:radial-gradient(ellipse at 20% 36%,#2c221b,transparent 70%)}
+#rally{background:radial-gradient(ellipse at 23% 45%,#302219,transparent 75%)}
+#scenografie{--accent:#dbb4d7}
+#cinema-serie{--accent:#e5abc4;background:radial-gradient(ellipse at 72% 18%,#3b2536 0%,transparent 78%),#1d1822}
+#manga-anime{--accent:#9fdfd7;background:radial-gradient(ellipse at 22% 12%,#183f42 0%,transparent 77%),#151f27}
+#opere-da-parete{--accent:#eac18a;background:radial-gradient(ellipse at 50% 5%,#473221 0%,transparent 80%),#211b1a}
+#work-in-progress{--accent:#edbf93;background:radial-gradient(ellipse at 4% 5%,#33251d,transparent 60%),#211b1c}
+.workshop{--accent:#eec6a8;background:radial-gradient(ellipse at 77% 55%,#3c2923,#201c20 78%);color:var(--ink)}.workshop .tag{color:var(--accent)}
+.ig-section{--accent:#e9becf;background:#1a1820}.request{--accent:#f0b98e;background:#231b1c}.muted{color:var(--muted-text)}
+.tag,.link{color:var(--accent)}
+.section p:not(.tag){color:#ddd2d0}
+.portfolio-group,#opere-da-parete{padding-inline:clamp(1.1rem,4.2vw,4.5rem);border:1px solid var(--hair)}
+.portfolio-group{padding-block:clamp(1.5rem,4.2vw,4.5rem);margin-top:2rem}
+.portfolio-group-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1rem;border-color:var(--accent);margin-bottom:clamp(1.8rem,4vw,4rem)}
+.portfolio-group-head h3{color:var(--accent);font-size:clamp(1.9rem,4vw,3.8rem);letter-spacing:-.04em}
+.portfolio-jumps a{border:1px solid var(--hair);padding:.35rem .7rem;border-radius:3px;color:#f0d7e6}.portfolio-jumps a:hover{border-color:var(--accent)}
+.rally-entry{gap:clamp(1.3rem,5vw,5rem)}
+.rally-copy h3{color:var(--accent);font-size:clamp(1.8rem,3.3vw,3.25rem);letter-spacing:-.037em}
+.rally-shot,.gallery button,.wip-shot{background:#0d0e13;color:#f5e6db;border:1px solid var(--hair);border-radius:4px;overflow:hidden}
+.rally-main-shot{box-shadow:0 18px 45px #0006}.predator-entry .rally-main-shot{max-width:460px;margin-inline:auto}
+.rally-shot span,.gallery span,.wip-shot span{padding:.62rem .72rem;border:0;color:#e7d8ce}
+.wip-shot img{background:#121217}
+.rally-shots .rally-shot{width:clamp(65px,21%,114px)}.rally-shots .rally-shot img{height:clamp(57px,9vw,92px)}
+.rally-shot:hover,.wip-shot:hover,.gallery button:hover{border-color:var(--accent)}
+.work-grid>img,.workshop img{border:1px solid var(--hair);box-shadow:0 15px 44px #0005}
+.creation-phases li{border-color:var(--hair)}
+.request input,.request textarea{border-color:#b9a2a57a;background:#11101480}.request input::placeholder,.request textarea::placeholder{color:#c4b6b5}
+dialog{background:#17141b;color:#f8eee3;border:1px solid #ffffff33;border-radius:4px}dialog::backdrop{background:#08080be8}dialog button{background:#f1ceb3;color:#201713;border-radius:3px}
+:focus-visible{outline:2px solid #f4c18e;outline-offset:3px}
+@media(min-width:851px){.rally-main-shot,.hero figure{transition:box-shadow .25s,border-color .25s,transform .28s}.rally-main-shot:hover{transform:translateY(-3px);box-shadow:0 25px 55px #0008}}
+@media(max-width:850px){.hero-inner{grid-template-columns:minmax(0,1fr)}.hero figure{margin-right:6px}.hero figure::before{inset:-6px -6px 16px 16px}}
+@media(max-width:490px){.hero h1{font-size:clamp(2.8rem,12.7vw,4rem)}.hero figcaption{font-size:.72rem}.band .wrap{column-gap:1rem}.portfolio-group+#manga-anime{margin-top:2.5rem}.portfolio-jumps{justify-content:flex-start}.gallery button:last-child img{aspect-ratio:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#inizio">Backgrounds<i>Manga</i></a><nav aria-label="Navigazione"><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav></div></header>
 <main id="inizio"><section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><p class="tag">Diorami e scenografie di Alessio Gentile</p><h1>Scenari in<br> miniatura,<br> <em>fatti a mano.</em></h1><p>Dalla strada di un rally ai mondi del cinema e del manga: progetto e costruisco la scena attorno al pezzo.</p><div class="buttons"><a class="btn" href="#opere">Esplora le opere</a><a class="btn outline" href="#progetto">Proponi un progetto</a></div></div><figure><img src="./delta.webp" width="1500" height="1125" alt="Lancia Delta Martini in miniatura su un tratto di sterrato accanto a un muro in pietra"><figcaption>Delta Martini · Fotografia del diorama reale</figcaption></figure></div></section>
