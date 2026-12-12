@@ -326,8 +326,49 @@ dialog .viewer-head{gap:.65rem;color:#fff4ee}
 dialog .bar{gap:.45rem;color:#fff4ee}
 dialog button{min-width:44px;min-height:44px}
 @media(max-width:600px){dialog{width:calc(100vw - 12px);max-width:calc(100vw - 12px);border-radius:1px}dialog img{width:100%}.ig-medal{right:-.12rem}}
+/* Masthead and a contrasting reader strip, separate from the artwork. */
+.site-header{position:relative;z-index:4;background:#140e20;border-bottom:1px solid #9a62cb7d}
+.site-header .wrap{min-height:60px;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:clamp(.65rem,2.4vw,2rem);padding-block:.65rem}
+.site-identity{display:grid;gap:.12rem;line-height:1;align-self:center;white-space:nowrap;color:#fff4e8;font:950 clamp(1.05rem,2vw,1.36rem)/1.02 system-ui,sans-serif;letter-spacing:-.042em}
+.site-identity small{font:800 .59rem/1.1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em;color:#ffca84}
+.site-nav-desktop{display:flex;justify-content:flex-end;align-items:center;gap:clamp(.22rem,.8vw,.9rem)}
+.site-header nav a{white-space:nowrap;color:#fff3f8;font-size:.81rem;font-weight:650;line-height:1.2;padding:.65rem .16rem;text-underline-offset:.25rem}
+.site-header nav a:hover,.site-header nav a:focus-visible{color:#ffd78e;text-decoration:underline}
+.site-header .site-nav-desktop a:last-child{padding:.69rem .76rem;background:#efc873;color:#221127;text-decoration:none}
+.site-nav-mobile{display:none}
+.comic-hero .hero-inner .hero-copy::before{display:none}
+.comic-hero .hero-copy>.tag{display:inline-block;width:fit-content;background:#21122e;color:#ffe0a6;padding:.46rem .63rem;line-height:1.35;border-left:3px solid #e8ad66}
+.comic-hero .hero-copy>p:not(.tag){color:#fff7f0;background:#21142d;padding:.8rem .9rem;border-left:3px solid #e8ad66;font-size:clamp(.97rem,1.35vw,1.1rem);line-height:1.57}
+.comic-hero .hero-copy h1{width:fit-content;max-width:100%;-webkit-text-stroke:.035em #1b1128;paint-order:stroke fill;text-shadow:0 2px 6px #160920,3px 4px #160920,0 0 16px #20112d}
+.comic-hero .hero-copy h1 em{-webkit-text-stroke:.036em #1b1128;paint-order:stroke fill}
+.comic-hero .screening-still figcaption{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:.55rem;padding:.65rem .72rem;text-shadow:none;background:#1f142b;border-left:3px solid var(--scene-light)}
+#projection-caption{color:#fff6ee;line-height:1.35;font-weight:730;font-size:clamp(.91rem,1.3vw,1.08rem);text-decoration:underline;text-decoration-color:#c49dd594;text-underline-offset:.25rem}
+#projection-counter{color:#ffdcab;font-size:.77rem;line-height:1.56}
+.comic-hero .projection-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.34rem;background:#1f142b;margin:0;padding:0 .45rem .45rem}
+.comic-hero .projection-controls button{justify-content:center;min-height:44px;background:#31223f;border:1px solid #ab88cb;color:#fff7f4;padding:.34rem .1rem;font-size:clamp(.78rem,2.9vw,.9rem);text-align:center;line-height:1.17}
+.comic-hero .projection-controls button[aria-pressed=true]{background:#ffe0a6;color:#24122d;border:2px solid #ffe6b9}
+.comic-hero .projection-controls button:focus-visible,.site-nav-mobile summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.comic-hero a.hero-instagram{position:relative;z-index:1}
+@media(max-width:1020px){
+ .site-header .wrap{grid-template-columns:1fr max-content;min-height:56px;padding-block:.62rem;gap:.65rem}
+ .site-nav-desktop{display:none}
+ .site-nav-mobile{display:block;position:static;color:#fff3e8}
+ .site-nav-mobile summary{display:flex;align-items:center;gap:.42rem;min-height:42px;padding:.3rem .66rem;cursor:pointer;list-style:none;border:1px solid #bd9fd4;background:#2c1b42;font-weight:800;font-size:.85rem}
+ .site-nav-mobile summary::-webkit-details-marker{display:none}
+ .site-nav-mobile summary::before{content:"";width:.9rem;height:.62rem;background:linear-gradient(currentColor 0 2px,transparent 2px 4px,currentColor 4px 6px,transparent 6px 8px,currentColor 8px 10px)}
+ .site-nav-mobile[open] summary::before{background:none;content:"×";height:auto;font:800 1.15rem/1 system-ui}
+ .site-nav-mobile nav{position:absolute;inset:100% 0 auto;z-index:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .75rem;padding:.65rem max(1rem,calc((100vw - 1140px)/2));background:#1b112b;border-block:1px solid #b68bdf;box-shadow:0 9px 18px #10071980}
+ .site-nav-mobile:not([open]) nav{display:none}
+ .site-header .site-nav-mobile nav a{display:flex;align-items:center;white-space:normal;min-height:44px;font-size:.89rem;border-bottom:1px solid #73548d}
+ .site-header .site-nav-mobile nav a:last-child{grid-column:1/-1;color:#ffdc9c}
+}
+@media(max-width:500px){
+ .comic-hero .hero-copy h1{font-size:clamp(2.15rem,11.3vw,3.55rem);margin-block:.65rem}
+ .comic-hero .hero-copy>p:not(.tag){padding:.68rem .72rem}
+ .comic-hero .screening-still figcaption{gap:.42rem;padding:.57rem .53rem}
+}
 </style></head><body>
-<header><div class="wrap"><nav aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav></div></header>
+<header class="site-header"><div class="wrap"><div class="site-identity">Background Manga<small>Studio di diorami</small></div><nav class="site-nav-desktop" aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav><details class="site-nav-mobile"><summary>Menu</summary><nav aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav></details></div></header>
 <main id="inizio"><section class="hero comic-hero"><picture class="hero-engraving" aria-hidden="true">
 <img src="./hero-manga-viola.webp" width="1086" height="1448" alt="" fetchpriority="high">
 </picture>
@@ -351,6 +392,9 @@ dialog button{min-width:44px;min-height:44px}
 <footer><div class="wrap"><a class="logo" href="https://www.instagram.com/backgroundsmanga/" target="_blank" rel="noopener noreferrer" aria-label="Background Manga su Instagram">Backgrounds<i>Manga</i></a><span>Laboratorio di diorami e scenografie</span></div></footer>
 <dialog aria-labelledby="opera-titolo"><div class="viewer-head"><div><strong id="opera-titolo"></strong><small id="foto-contatore"></small></div><button id="foto-chiudi" type="button" autofocus>Chiudi</button></div><img alt=""><div class="bar"><button id="foto-prev" type="button" aria-label="Foto precedente">←</button><span id="foto-titolo" aria-live="polite"></span><button id="foto-next" type="button" aria-label="Foto successiva">→</button></div></dialog>
 <script>
+const mobileNav=document.querySelector('.site-nav-mobile');
+mobileNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mobileNav.open=false}));
+mobileNav.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileNav.open){mobileNav.open=false;mobileNav.querySelector('summary').focus();}});
 const dialog=document.querySelector('dialog'),pic=dialog.querySelector('img'),label=dialog.querySelector('#foto-titolo'),
   title=dialog.querySelector('#opera-titolo'),counter=dialog.querySelector('#foto-contatore'),
   back=dialog.querySelector('#foto-prev'),next=dialog.querySelector('#foto-next');
