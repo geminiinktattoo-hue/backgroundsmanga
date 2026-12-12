@@ -236,6 +236,63 @@ header .wrap{min-height:54px}
  .studio-method .method-steps li:nth-child(2){transform:none}
 }
 #rally .page-work .rally-copy,#cinema-serie .page-work .rally-copy,#manga-anime .page-work .rally-copy{grid-area:story}
+/* Hand-laid paper: tilt the stock, not the reading line or the photo. */
+#rally .page-work,#cinema-serie .page-work,#manga-anime .page-work{
+ --ink-angle:-3deg;--caption-x:6px;--story-y:.8rem;--slot-a:1.13fr;--slot-b:.87fr;
+ position:relative;isolation:isolate;border:0;background:transparent;box-shadow:none;
+ padding:clamp(.65rem,1.8vw,1.45rem) clamp(.75rem,2.1vw,1.65rem) clamp(1.15rem,2.8vw,2.25rem);
+ gap:clamp(.85rem,2.5vw,2.05rem);
+}
+#rally .page-work:nth-child(even),#cinema-serie .page-work:nth-child(even),#manga-anime .page-work:nth-child(even){
+ --ink-angle:3.2deg;--caption-x:-6px;--story-y:2.1rem;--slot-a:.85fr;--slot-b:1.15fr;
+}
+#rally .page-work:nth-child(3n),#cinema-serie .page-work:nth-child(3n),#manga-anime .page-work:nth-child(3n){--story-y:1.4rem;--slot-a:1.31fr;--slot-b:.69fr}
+.page-work::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:repeating-linear-gradient(169deg,transparent 0 37px,#5e376a08 38px,transparent 39px 64px),radial-gradient(circle,#2810341c .7px,transparent 1.15px) 2px 2px/7px 7px,var(--page);
+ clip-path:polygon(0 1%,73% 0,100% 1.5%,99.35% 33%,100% 78%,99.5% 98.5%,25% 100%,.4% 98.4%,.8% 53%);
+}
+.page-work:nth-child(even)::before{clip-path:polygon(.7% 0,31% 1%,99.6% 0,99.3% 60%,100% 99%,58% 100%,.2% 98.1%,0 42%)}
+.page-work .page-band{border-block:0;border-bottom:1px solid #39214963;width:max-content;max-width:100%;margin-inline-start:.35rem;transform:rotate(-1.1deg);padding-block:.24rem}
+.page-work:nth-child(even) .page-band{transform:rotate(.9deg)}
+.page-work .page-band i{display:none}
+#rally .page-work .rally-copy,#cinema-serie .page-work .rally-copy,#manga-anime .page-work .rally-copy{
+ position:relative;z-index:0;isolation:isolate;border:0;box-shadow:none;background:transparent;margin-top:var(--story-y);
+ padding:clamp(.95rem,2.45vw,1.65rem) clamp(.9rem,2.25vw,1.6rem) clamp(1.1rem,2.6vw,1.85rem);
+}
+.page-work .rally-copy::before,.page-work .rally-copy::after{
+ content:"";position:absolute;pointer-events:none;
+ clip-path:polygon(.4% 1.1%,50% 0,99.1% .4%,100% 43%,99.25% 65%,99.8% 98.2%,49% 100%,0 99%,.9% 51%,.1% 32%);
+ transform:translateX(var(--caption-x)) rotate(var(--ink-angle));
+}
+.page-work .rally-copy::after{inset:-.34rem;z-index:-2;background:var(--page-ink);filter:drop-shadow(3px 4px 0 #200e2850)}
+.page-work .rally-copy::before{
+ inset:-.22rem;z-index:-1;background:repeating-linear-gradient(2deg,#2c123105 0 1px,transparent 1px 5px),linear-gradient(112deg,#ffffff35,transparent 36%,#81517515),var(--page-light);
+}
+.page-work .rally-copy .scene-hook{margin-top:.1rem;transform:rotate(-1deg);background:var(--signal)}
+.page-work:nth-child(even) .rally-copy .scene-hook{transform:rotate(1.4deg)}
+.page-work .page-frames{gap:.7rem .45rem}
+.page-work .page-wide{transform:rotate(-.7deg);transform-origin:center}
+.page-work:nth-child(even) .page-wide{transform:rotate(1deg)}
+.page-work .page-frames button.rally-shot{border-width:1px;box-shadow:0 6px 12px #260d2b37}
+.page-work .page-insets{grid-template-columns:minmax(0,var(--slot-a)) minmax(0,var(--slot-b));align-items:start;gap:.45rem}
+.page-work .page-insets button.rally-shot:first-child{transform:rotate(.9deg)}
+.page-work .page-insets button.rally-shot:nth-child(2){transform:translateY(.32rem) rotate(-1.15deg)}
+.page-work:nth-child(even) .page-insets button.rally-shot:first-child{transform:translateY(.26rem) rotate(-1.2deg)}
+.page-work:nth-child(even) .page-insets button.rally-shot:nth-child(2){transform:rotate(1.1deg)}
+.page-work .page-insets button.rally-shot img{object-fit:contain;background:#15101a}
+.studio-method .method-steps li{transform:rotate(-1deg);padding:.9rem}
+.studio-method .method-steps li>*{transform:rotate(1deg)}
+.studio-method .method-steps li:nth-child(2){transform:translateY(.65rem) rotate(1.2deg)}
+.studio-method .method-steps li:nth-child(2)>*{transform:rotate(-1.2deg)}
+.studio-method .method-steps li:nth-child(3){transform:translateY(-.1rem) rotate(-.65deg)}
+.studio-method .method-steps li:nth-child(3)>*{transform:rotate(.65deg)}
+@media(max-width:850px){
+ #rally .page-work,#cinema-serie .page-work,#manga-anime .page-work{padding:.68rem .74rem 1.4rem;gap:.85rem}
+ #rally .page-work .rally-copy,#cinema-serie .page-work .rally-copy,#manga-anime .page-work .rally-copy{--caption-x:0px;margin:.45rem .27rem 0;padding:.85rem .86rem .95rem}
+ .page-work .rally-copy::after{inset:-.2rem}.page-work .rally-copy::before{inset:-.085rem}
+ .studio-method .method-steps li:nth-child(2){transform:rotate(.75deg)}
+}
 </style></head><body>
 <header><div class="wrap"><nav aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav></div></header>
 <main id="inizio"><section class="hero comic-hero"><picture class="hero-engraving" aria-hidden="true">
