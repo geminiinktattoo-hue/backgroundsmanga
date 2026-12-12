@@ -174,36 +174,18 @@ header .wrap{min-height:54px}
 .method-steps{list-style:none;margin:1.75rem 0 1.25rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,3vw,2.7rem)}
 .method-steps li{border-top:1px solid #efb3ff68;padding-top:.7rem}.method-steps h3{margin:.28rem 0 .45rem;color:#ffe1a0;font-size:1.3rem}.method-steps span{color:#ffaecf;font:700 .72rem/1.1 monospace}.method-steps p{margin:0;color:#ebd9ed}.method-link{display:inline-block;color:#ffd9a3;font-weight:700;text-decoration:underline;text-underline-offset:.25em}
 @media(max-width:850px){.opening-world{object-fit:cover}.opening-manga{opacity:.3}.opening-film{opacity:.24}.opening-pagodas{opacity:.3}.method-steps{grid-template-columns:1fr}}
+
+.comic-hero .hero-engraving{position:absolute;inset:0;display:block;z-index:-1;pointer-events:none;overflow:hidden}
+.hero-engraving img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.hero-engraving::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1b0c2e0d 9%,#1b0c2e26 55%,#1b0c2e3b 95%);box-shadow:inset 0 0 110px #19092234}
+.comic-hero .hero-copy::before{background:radial-gradient(ellipse at 42% 52%,#190e27f7 15%,#190c26e8 47%,#190c2680 63%,transparent 77%)}
+.comic-hero .screening-still figcaption{color:#fff7ee;text-shadow:0 2px 6px #100516,0 1px 5px #100516}
+@media(max-width:850px){.hero-engraving img{object-position:center 36%}.hero-engraving::after{background:linear-gradient(180deg,#1b0c2e0a 5%,#1b0c2e20 53%,#1b0c2e39 92%)}.comic-hero .hero-copy::before{inset:-15% -34%;background:radial-gradient(ellipse at 46% 52%,#190d25f5 15%,#190d25e3 50%,#190d2596 65%,transparent 76%)}}
 </style></head><body>
 <header><div class="wrap"><nav aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav></div></header>
-<main id="inizio"><section class="hero comic-hero"><div class="comic-stage" aria-hidden="true">
- <div class="comic-rays"></div>
- <svg class="comic-character comic-mech" viewBox="0 0 360 450" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#0a0715" stroke-width="8" stroke-linejoin="round"><path fill="#6129bf" d="M70 208L15 135l30 131 41 33 12 142h168l5-141 54-39 24-131-65 77-46-27H118Z"/><path fill="#922fff" d="M97 172l-17-76 62 30 88-10 57-42-10 99-21 55-73 52-67-49Z"/><path fill="#20d9ee" d="M124 170l51 17-38 12zm123-6-52 22 39 8z"/><path fill="#201342" d="M145 226l38-20 36 13-36 35zM66 251l59 52-1 116h-27l-11-120zm234-4-63 56 1 116h27l6-119z"/><path fill="#e92966" d="M182 7l19 119-19 42-19-42z"/><path fill="#351372" d="M132 305l52 24 48-23-15 115h-62z"/><path fill="#ecf1ff" d="M184 338l16 16-16 32-16-32z"/></g></svg>
- <svg class="comic-character comic-ronin" viewBox="0 0 340 460" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#100915" stroke-width="7" stroke-linejoin="round"><path fill="#841843" d="M145 191l-54 21-55 84L6 443l102-31 56 40 112-24 59-42-66-58-34-103-52-30Z"/><path fill="#f32254" d="M142 191L87 229l-25 73 35 12 53-38-34 134 72 21 24-139 27 24 29-20-42-72-45-30Z"/><path fill="#121224" d="M125 262l50 34 46-31-13 57-38 15-43-20z"/><path fill="#df9f8d" d="M123 102l-4 49 25 36 33 10 30-28 17-56-50-31Z"/><path fill="#302251" d="M108 152l-5-51 26-61 36 9 44-29 1 28 56-3-30 27 26 10-37 25-18 30-11-38-36 32-10-25z"/><path stroke="#120e20" d="M163 151l12-3m18-3 13-6"/><path fill="#30dfef" d="M15 364l13-18L316 76l16-5-8 15L43 366l-14 19z"/></g></svg>
-</div>
-<svg class="opening-world" aria-hidden="true" focusable="false" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <pattern id="inkdots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#dbb6ff" opacity=".36"/></pattern>
- <g id="pagoda-silhouette" stroke-linejoin="round"><path fill="currentColor" d="M75 5h4l3 22 17 26c11 9 23 14 42 17l-15 5H30L14 70c20-3 32-8 43-17l17-26zM42 79h72v24c12 13 27 21 47 23l-13 6H14l-14-6c19-2 37-11 49-23zM39 136h84v25c13 14 33 23 55 27l-16 7H-4l-16-7c22-4 42-13 55-27zM25 199h110v41H25z"/><path fill="none" stroke="#fdd9ac" stroke-width="2" opacity=".5" d="M31 70h93M15 126h133M-3 188h163M55 80v23m46-23v23m-55 33v24m64-24v24m-66 44v27m32-27v27m32-27v27M76 30v28"/></g>
- <path id="film-run" d="M1430 -68c205 147 138 309-66 321S1012 134 1142 45c118-81 278-11 230 83-35 68-203 74-218 2m326 174c95 61 74 139-22 187-79 39-190 42-209 132-16 72 58 122 149 181"/>
- <linearGradient id="frame-ink" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8d3ff"/><stop offset="1" stop-color="#bd92ff"/></linearGradient>
- <clipPath id="top-manga-panel"><path d="M0 0h228l-24 110H0z"/></clipPath>
-</defs>
-<path fill="url(#inkdots)" opacity=".37" d="M0 364h466v436H0zM1150 0h450v330h-450z"/>
-<g class="opening-pagodas" transform="translate(2 417)" color="#9d71e7"><path fill="none" stroke="currentColor" stroke-width="2" d="M-50 246Q89 171 170 219T387 216M-30 297Q89 229 213 267T423 263"/><use href="#pagoda-silhouette" transform="translate(36 17) scale(1.46)"/><use href="#pagoda-silhouette" transform="translate(235 102) scale(.88)" color="#71469d"/><use href="#pagoda-silhouette" transform="translate(344 163) scale(.57)" color="#8c59d4"/></g>
-<g class="opening-manga" transform="translate(522 -63) rotate(13 108 166)" stroke="url(#frame-ink)" fill="none" stroke-width="2">
- <path fill="#160b2b" d="M-12-13h250v370H-12z"/>
- <path d="M0 0h228l-24 110H0zM0 121h100l-8 105H0zM112 121h92v105H101zM0 238h204v100H0z"/>
- <g clip-path="url(#top-manga-panel)"><path fill="url(#inkdots)" d="M0 0h228v110H0z"/><path d="M-14 106L84 29l30 36 32-14 69 57m-128-7 12-36m16 0 17 36m-66-1 18-56M173 16l-20 21m44-20-32 31"/><circle cx="56" cy="35" r="17"/></g>
- <path d="M8 192q33-37 79-31-29 3-56 28-14 1-23 3zm43-12 10 5 9-11m51 24 72-31m-62 47 61-30m-57-21 49-23m-167 184 35-67 16 32 19-17 30 49m-9-13 30-45 20 24 34-27m-62 14q-1-18 17-22 23-5 37 10l-16 8-7 10"/>
-</g>
-<g class="opening-film" fill="none" stroke-linecap="round" stroke-linejoin="round">
- <use href="#film-run" stroke="#bd9bfa" stroke-width="54"/><use href="#film-run" stroke="#20103d" stroke-width="50"/>
- <use href="#film-run" stroke="#bd9bfa" stroke-width="43" stroke-dasharray="4 11" stroke-linecap="butt"/><use href="#film-run" stroke="#20103d" stroke-width="30"/>
- <use href="#film-run" stroke="#bd9bfa" stroke-width="26" stroke-dasharray="1.5 31" stroke-linecap="butt"/>
-</g>
-</svg>
-
+<main id="inizio"><section class="hero comic-hero"><picture class="hero-engraving" aria-hidden="true">
+<img src="./hero-manga-viola.webp" width="1086" height="1448" alt="" fetchpriority="high">
+</picture>
 <div class="wrap hero-brand"><a class="logo" href="#inizio"><img src="./background-manga-logo.webp" width="640" height="640" alt="Background Manga" fetchpriority="high"></a></div>
 <div class="wrap hero-inner"><div class="hero-copy"><p class="tag">Background Manga · Laboratorio di diorami</p><h1>Costruiamo<br><em>la scena.</em></h1><p>Prima della miniatura viene la ricerca. Studiamo come cade la luce in un fotogramma, come una tavola manga guida lo sguardo e come il terreno racconta il passaggio di un’auto. In laboratorio mettiamo alla prova quelle idee: costruiamo lo spazio, lavoriamo le superfici e proviamo le inquadrature finché il mondo tiene anche da vicino.</p><div class="buttons"><a class="btn" href="#indice">Esplora le opere <span aria-hidden="true">↗</span></a><a class="btn outline" href="#progetto">Proponi un progetto</a></div></div><div class="screening" data-shot="rally"><figure class="screening-still"><div class="projection-window"><img id="projection-photo" src="./delta.webp" width="1500" height="1125" alt="Delta Martini n. 4 sullo sterrato accanto a un muro in pietra"></div><figcaption aria-live="polite"><span id="projection-counter">01 / 03</span><a id="projection-caption" href="#opere">Delta Martini · Prima della curva</a></figcaption></figure><div class="projection-controls" role="group" aria-label="Scegli una scena di apertura">
 <button type="button" aria-pressed="true" data-project="rally" data-image="./delta.webp" data-target="#opere" data-title="Delta Martini · Prima della curva" data-alt="Delta Martini n. 4 sullo sterrato accanto a un muro in pietra">01 Rally</button>
