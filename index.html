@@ -491,6 +491,24 @@ main button[data-photo] > .photo-mat > img{
 #metodo .method-steps li .method-zoom .photo-mat>img{height:100%;aspect-ratio:auto;object-fit:contain;background:transparent;border:0}
 #indice .chapter-cover .chapter-cover-img,#indice .chapter-cover:nth-child(even) .chapter-cover-img{clip-path:polygon(12% 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);filter:contrast(1.035) saturate(1.04)}
 dialog img{mask-image:none;clip-path:none;filter:none!important}
+
+/* Tilted frames drawn over the previews, not into the originals. */
+#rally{--photo-frame:#ffc06d;--photo-frame-end:#ef815d}
+#cinema-serie{--photo-frame:#77c7ec;--photo-frame-end:#8a8ef8}
+#manga-anime{--photo-frame:#e69cff;--photo-frame-end:#bb8cff}
+#opere-da-parete{--photo-frame:#edc8a9;--photo-frame-end:#d99578}
+#work-in-progress,#metodo{--photo-frame:#9ed4b7;--photo-frame-end:#62adab}
+main button[data-photo] > .photo-mat::after{
+ --edge:clamp(2px,.85vw,4px);
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;display:block;margin:0;
+ background:linear-gradient(125deg,var(--photo-frame,#f6a7dc),var(--photo-frame-end,#c49eff));
+ clip-path:polygon(evenodd,3% 12%,88% 3%,97% 88%,12% 97%,3% 12%,
+ calc(3% + var(--edge)) calc(12% + var(--edge)),
+ calc(88% - var(--edge)) calc(3% + var(--edge)),
+ calc(97% - var(--edge)) calc(88% - var(--edge)),
+ calc(12% + var(--edge)) calc(97% - var(--edge)),
+ calc(3% + var(--edge)) calc(12% + var(--edge)));
+}
 </style></head><body>
 <header class="site-header"><div class="wrap"><div class="site-identity">Background Manga<small>Studio di diorami</small></div><nav class="site-nav-desktop" aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav><details class="site-nav-mobile"><summary>Menu</summary><nav aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav></details></div></header>
 <main id="inizio"><section class="hero comic-hero"><picture class="hero-engraving" aria-hidden="true">
