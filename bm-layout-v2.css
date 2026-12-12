@@ -574,3 +574,32 @@ main button[data-photo] > .photo-mat::after{
 .chapter-side-links a:hover{border-color:#ffe1a8}
 body.chapter-page #scenografie{padding-top:.6rem}
 body.chapter-page #scenografie>.portfolio-group{margin-top:0}
+
+/* Photography has priority. Text remains available without JavaScript. */
+.photo-story{min-width:0;margin:.35rem 0 .65rem}
+.photo-story>summary{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;padding:.26rem .55rem;border-bottom:1px solid currentColor;cursor:pointer;list-style:none;font:800 1rem/1.15 var(--portfolio-title);letter-spacing:.025em}
+.photo-story>summary::-webkit-details-marker{display:none}
+.photo-story>summary::after{content:"+";font:700 1.15rem/1 system-ui}
+.photo-story[open]>summary::after{content:"−"}
+.photo-story>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.photo-story>.story-content{padding:.35rem .5rem .15rem}
+.photo-story>.story-content>p{margin:.35rem 0 .65rem}
+.home-page .hero-story{color:#fff3ec;background:#21162eeb;border-radius:0 .8rem .8rem 0;border-left:2px solid #dfb5df;margin:.25rem 0 .55rem;width:fit-content;max-width:100%}
+.home-page .hero-story>summary{gap:1.25rem;border-bottom:0}
+.home-page .hero-story[open]>summary{border-bottom:1px solid #dfb5df77}
+.home-page .hero-story .hero-lead{margin:.25rem 0 .35rem;max-width:38ch;color:#fff4ea}
+#work-in-progress .wip-group{grid-template-columns:minmax(0,.68fr) minmax(0,2.52fr)}
+#metodo .method-steps li:nth-child(3)>.photo-story{grid-area:body}
+@media(min-width:851px){
+ .home-page .comic-hero .hero-inner{grid-template-columns:minmax(0,.72fr) minmax(0,1.58fr);gap:clamp(1.3rem,4vw,3rem)}
+ #rally .page-work,#cinema-serie .page-work,#manga-anime .page-work{grid-template-columns:minmax(0,2.35fr) minmax(0,1fr)}
+ #rally .page-work:nth-child(even),#cinema-serie .page-work:nth-child(even),#manga-anime .page-work:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,2.35fr)}
+}
+@media(max-width:850px){
+ .home-page .comic-hero .hero-copy>.hero-story{grid-row:3}
+ #rally .page-work,#cinema-serie .page-work,#manga-anime .page-work,#rally .page-work:nth-child(even),#cinema-serie .page-work:nth-child(even),#manga-anime .page-work:nth-child(even){grid-template-columns:minmax(0,1fr);grid-template-areas:"band" "frames" "story";padding-inline:clamp(.24rem,1.2vw,.65rem)}
+ #work-in-progress .wip-group{grid-template-columns:minmax(0,1fr);gap:.65rem}
+ #work-in-progress .wip-group>.wip-grid{grid-row:1}
+}
+#metodo .method-steps li:nth-child(2)>.photo-story{color:#fff4f5}
+@media(min-width:851px){.home-page .comic-hero .hero-copy .hero-heading h1{font-size:clamp(2.85rem,5.55vw,5.35rem)}}
