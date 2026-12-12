@@ -438,6 +438,36 @@ dialog button{min-width:44px;min-height:44px}
 }
 #lancia-martini-rossa .page-wide button{isolation:isolate}
 #lancia-martini-rossa .page-sfx{right:4%;bottom:clamp(2rem,4vw,2.6rem)}
+/* Each chapter gets its own photographic cover, framed like a manga panel. */
+#indice .chapter-index-list{gap:clamp(.65rem,1.3vw,1.05rem)}
+#indice .chapter-index-head{border-bottom:1px solid #aa81c378;padding:0 0 .62rem;margin-bottom:.85rem}
+#indice .chapter-index-head h2{color:#fff3e7}
+#indice .chapter-index-list a.chapter-cover{
+ position:relative;isolation:isolate;overflow:hidden;padding:.66rem .67rem .6rem;
+ display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"badge badge" "label arrow" "sub arrow";
+ align-content:end;align-items:end;gap:.22rem .48rem;min-height:clamp(128px,13vw,177px);
+ border:1px solid #a68ab1;border-left:3px solid var(--tab);border-radius:0;background:#201331;box-shadow:3px 4px #3e2958;
+}
+#indice .chapter-cover::before,#indice .chapter-cover::after{content:"";position:absolute;inset:0;pointer-events:none}
+#indice .chapter-cover::before{z-index:-3;background:radial-gradient(circle,#dab6ed40 1px,transparent 1.2px) 0 0/7px 7px,#211432}
+#indice .chapter-cover::after{z-index:-1;background:linear-gradient(180deg,#1b102542 0%,#1b102515 36%,#1b1025e8 70%,#1b1025 100%)}
+#indice .chapter-cover-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--cover-focus,center);clip-path:polygon(5% 0,100% 0,100% 100%,0 100%);opacity:.89}
+#indice .chapter-cover:nth-child(even) .chapter-cover-img{clip-path:polygon(0 0,100% 0,100% 100%,14% 100%)}
+#indice a.chapter-cover .chapter-number{grid-area:badge;justify-self:start;align-self:start;color:#1b1025;background:var(--tab);padding:.2rem .36rem;transform:rotate(-4deg);font-weight:950}
+#indice a.chapter-cover strong{grid-area:label;font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.04;color:#fff4ea;text-shadow:0 1px 5px #0e0716}
+#indice a.chapter-cover .chapter-kicker{grid-area:sub;color:#f5dcf4;font:650 .7rem/1.16 system-ui,sans-serif;letter-spacing:0}
+#indice a.chapter-cover .chapter-arrow{grid-area:arrow;align-self:center;display:grid;place-items:center;width:1.42rem;height:1.42rem;color:#1e1025;background:var(--tab);border-radius:50%;font-weight:900}
+#indice a.chapter-cover:hover{border-color:var(--tab);box-shadow:4px 5px #604183}
+#indice a.chapter-cover:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:851px) and (max-width:1100px){#indice a.chapter-cover .chapter-arrow{width:1.15rem;height:1.15rem}}
+@media(max-width:530px){
+ #indice .chapter-index-list{gap:.52rem}
+ #indice .chapter-index-list a.chapter-cover{min-height:75px;grid-template-columns:2rem minmax(0,1fr) max-content;grid-template-areas:"badge label arrow" "badge sub arrow";align-content:center;align-items:center;padding:.5rem .62rem;gap:.18rem .55rem}
+ #indice a.chapter-cover .chapter-number{justify-self:center;align-self:center}
+ #indice .chapter-cover-img{width:53%;left:auto;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%)}
+ #indice .chapter-cover:nth-child(even) .chapter-cover-img{clip-path:polygon(0 0,100% 0,100% 100%,20% 100%)}
+ #indice .chapter-cover::after{background:linear-gradient(90deg,#21142e 1%,#21142e 42%,#21142eea 53%,#21142e3d 88%,#21142e75 100%)}
+}
 </style></head><body>
 <header class="site-header"><div class="wrap"><div class="site-identity">Background Manga<small>Studio di diorami</small></div><nav class="site-nav-desktop" aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav><details class="site-nav-mobile"><summary>Menu</summary><nav aria-label="Navigazione"><a href="#metodo">Il laboratorio</a><a href="#opere">Opere</a><a href="#rally">Rally</a><a href="#scenografie">Scenografie</a><a href="#work-in-progress">Work in progress</a><a href="#instagram">Instagram</a><a href="#progetto">Progetti su misura</a></nav></details></div></header>
 <main id="inizio"><section class="hero comic-hero"><picture class="hero-engraving" aria-hidden="true">
@@ -448,7 +478,7 @@ dialog button{min-width:44px;min-height:44px}
 <button type="button" aria-pressed="true" data-project="rally" data-image="./delta.webp" data-target="#opere" data-title="Delta Martini · Prima della curva" data-alt="Delta Martini n. 4 sullo sterrato accanto a un muro in pietra">Rally</button>
 <button type="button" aria-pressed="false" data-project="cinema" data-image="./xwing-6656.webp" data-target="#x-wing" data-title="X-wing · Radente alla roccia" data-alt="X-wing inclinato sopra la parete rocciosa ramata">Cinema</button>
 <button type="button" aria-pressed="false" data-project="manga" data-image="./evangelion-1821.webp" data-target="#evangelion" data-title="Evangelion · La città ai suoi piedi" data-alt="Unità 01 tra gli edifici di una città in miniatura illuminata di viola">Manga</button></div></div></div></section>
-<nav class="comic-index wrap" id="indice" aria-labelledby="titolo-indice"><div class="chapter-index-head"><p class="tag">Indice delle opere</p><h2 id="titolo-indice">Vai a un capitolo</h2></div><div class="chapter-index-list"><a href="#rally"><span class="chapter-number" aria-hidden="true">01</span><strong>Rally</strong><span class="chapter-arrow" aria-hidden="true">›</span></a><a href="#cinema-serie"><span class="chapter-number" aria-hidden="true">02</span><strong>Cinema e serie</strong><span class="chapter-arrow" aria-hidden="true">›</span></a><a href="#manga-anime"><span class="chapter-number" aria-hidden="true">03</span><strong>Manga e anime</strong><span class="chapter-arrow" aria-hidden="true">›</span></a><a href="#opere-da-parete"><span class="chapter-number" aria-hidden="true">04</span><strong>Opere da parete</strong><span class="chapter-arrow" aria-hidden="true">›</span></a><a href="#work-in-progress"><span class="chapter-number" aria-hidden="true">05</span><strong>Dal laboratorio</strong><span class="chapter-arrow" aria-hidden="true">›</span></a></div></nav>
+<nav class="comic-index wrap" id="indice" aria-labelledby="titolo-indice"><div class="chapter-index-head"><p class="tag">Indice delle opere</p><h2 id="titolo-indice">Vai a un capitolo</h2></div><div class="chapter-index-list"><a class="chapter-cover" href="#rally" style="--cover-focus:center 55%"><img class="chapter-cover-img" loading="lazy" decoding="async" alt="" src="./delta.webp"><span class="chapter-number" aria-hidden="true">01</span><strong>Rally</strong><span class="chapter-kicker">Polvere e traiettorie</span><span class="chapter-arrow" aria-hidden="true">›</span></a><a class="chapter-cover" href="#cinema-serie" style="--cover-focus:center 47%"><img class="chapter-cover-img" loading="lazy" decoding="async" alt="" src="./xwing-6656.webp"><span class="chapter-number" aria-hidden="true">02</span><strong>Cinema e serie</strong><span class="chapter-kicker">Scene da un fotogramma</span><span class="chapter-arrow" aria-hidden="true">›</span></a><a class="chapter-cover" href="#manga-anime" style="--cover-focus:center 36%"><img class="chapter-cover-img" loading="lazy" decoding="async" alt="" src="./evangelion-1821.webp"><span class="chapter-number" aria-hidden="true">03</span><strong>Manga e anime</strong><span class="chapter-kicker">Personaggi e mondi in scala</span><span class="chapter-arrow" aria-hidden="true">›</span></a><a class="chapter-cover" href="#opere-da-parete" style="--cover-focus:center 38%"><img class="chapter-cover-img" loading="lazy" decoding="async" alt="" src="./parete-4945.webp"><span class="chapter-number" aria-hidden="true">04</span><strong>Opere da parete</strong><span class="chapter-kicker">Rilievi da collezione</span><span class="chapter-arrow" aria-hidden="true">›</span></a><a class="chapter-cover" href="#work-in-progress" style="--cover-focus:center 58%"><img class="chapter-cover-img" loading="lazy" decoding="async" alt="" src="./wip-1.webp"><span class="chapter-number" aria-hidden="true">05</span><strong>Dal laboratorio</strong><span class="chapter-kicker">Dal banco alla scena</span><span class="chapter-arrow" aria-hidden="true">›</span></a></div></nav>
 
 <section class="section studio-method" id="metodo" aria-labelledby="titolo-metodo"><div class="wrap">
 <div class="page-band"><span>TAV. 00</span><span>DIARIO DI LABORATORIO</span><i aria-hidden="true">▰ ▰ ▰</i></div><div class="method-opening"><p class="tag">Dietro la scena</p><h2 id="titolo-metodo">Come prende forma un mondo.</h2>
